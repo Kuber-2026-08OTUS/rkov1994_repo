@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-distroless
+  labels:
+    app: nginx-distroless
+spec:
+  containers:
+    - name: nginx
+      image: kyos0109/nginx-distroless:latest
+      imagePullPolicy: IfNotPresent
+      ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP

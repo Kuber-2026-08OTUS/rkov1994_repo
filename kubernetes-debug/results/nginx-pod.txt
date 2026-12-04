@@ -1,0 +1,2 @@
+NAME               READY   STATUS    RESTARTS   AGE   IP           NODE                   NOMINATED NODE   READINESS GATES
+nginx-distroless   1/1     Running   0          32s   10.244.1.2   kubernetes-debug-m02   <none>           <none>
