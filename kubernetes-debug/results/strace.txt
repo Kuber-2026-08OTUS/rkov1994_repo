@@ -1,0 +1,163 @@
+7     11:34:19.357067 epoll_wait(8 <unfinished ...>
+1     11:34:19.357110 rt_sigsuspend([], 8 <unfinished ...>
+7     11:34:24.862272 <... epoll_wait resumed>, [{events=EPOLLIN, data=0x7281d83f2010}], 512, -1) = 1 <5.505176>
+7     11:34:24.862407 accept4(6, {sa_family=AF_INET, sin_port=htons(58756), sin_addr=inet_addr("127.0.0.1")}, [112 => 16], SOCK_NONBLOCK) = 3 <0.000061>
+7     11:34:24.862570 epoll_ctl(8, EPOLL_CTL_ADD, 3, {events=EPOLLIN|EPOLLRDHUP|EPOLLET, data=0x7281d83f21e1}) = 0 <0.000053>
+7     11:34:24.862707 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f21e1}], 512, 60000) = 1 <0.000055>
+7     11:34:24.862843 recvfrom(3, "GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\nUser-Agent: curl/7.76.1\r\nAccept: */*\r\n\r\n", 1024, 0, NULL, NULL) = 78 <0.000052>
+7     11:34:24.863009 stat("/usr/share/nginx/html/index.html", {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000062>
+7     11:34:24.863173 openat(AT_FDCWD, "/usr/share/nginx/html/index.html", O_RDONLY|O_NONBLOCK) = 11 <0.000069>
+7     11:34:24.863328 fstat(11, {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000052>
+7     11:34:24.863475 writev(3, [{iov_base="HTTP/1.1 200 OK\r\nServer: nginx/1.18.0\r\nDate: Fri, 04 Dec 2026 11:34:24 GMT\r\nContent-Type: text/html\r\nContent-Length: 612\r\nLast-Modified: Tue, 21 Apr 2020 12:43:12 GMT\r\nConnection: keep-alive\r\nETag: \"5e9eea60-264\"\r\nAccept-Ranges: bytes\r\n\r\n", iov_len=238}], 1) = 238 <0.000090>
+7     11:34:24.863659 sendfile(3, 11, [0] => [612], 612) = 612 <0.000097>
+7     11:34:24.863882 write(5, "127.0.0.1 - - [04/Dec/2026:19:34:24 +0800] \"GET / HTTP/1.1\" 200 612 \"-\" \"curl/7.76.1\" \"-\"\n", 90) = 90 <0.000087>
+7     11:34:24.864068 close(11)         = 0 <0.000098>
+7     11:34:24.864249 setsockopt(3, SOL_TCP, TCP_NODELAY, [1], 4) = 0 <0.000072>
+7     11:34:24.864413 epoll_wait(8, [{events=EPOLLIN|EPOLLRDHUP, data=0x7281d83f21e1}], 512, 65000) = 1 <1.001611>
+7     11:34:25.866246 recvfrom(3, "", 1024, 0, NULL, NULL) = 0 <0.000088>
+7     11:34:25.866465 close(3)          = 0 <0.000120>
+7     11:34:25.866700 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f2010}], 512, -1) = 1 <0.007077>
+7     11:34:25.873901 accept4(6, {sa_family=AF_INET, sin_port=htons(58762), sin_addr=inet_addr("127.0.0.1")}, [112 => 16], SOCK_NONBLOCK) = 3 <0.000074>
+7     11:34:25.874079 epoll_ctl(8, EPOLL_CTL_ADD, 3, {events=EPOLLIN|EPOLLRDHUP|EPOLLET, data=0x7281d83f21e0}) = 0 <0.000056>
+7     11:34:25.874219 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f21e0}], 512, 60000) = 1 <0.000055>
+7     11:34:25.874338 recvfrom(3, "GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\nUser-Agent: curl/7.76.1\r\nAccept: */*\r\n\r\n", 1024, 0, NULL, NULL) = 78 <0.000173>
+7     11:34:25.874621 stat("/usr/share/nginx/html/index.html", {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000065>
+7     11:34:25.874771 openat(AT_FDCWD, "/usr/share/nginx/html/index.html", O_RDONLY|O_NONBLOCK) = 11 <0.000061>
+7     11:34:25.874908 fstat(11, {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000052>
+7     11:34:25.875047 writev(3, [{iov_base="HTTP/1.1 200 OK\r\nServer: nginx/1.18.0\r\nDate: Fri, 04 Dec 2026 11:34:25 GMT\r\nContent-Type: text/html\r\nContent-Length: 612\r\nLast-Modified: Tue, 21 Apr 2020 12:43:12 GMT\r\nConnection: keep-alive\r\nETag: \"5e9eea60-264\"\r\nAccept-Ranges: bytes\r\n\r\n", iov_len=238}], 1) = 238 <0.000091>
+7     11:34:25.875221 sendfile(3, 11, [0] => [612], 612) = 612 <0.000074>
+7     11:34:25.875408 write(5, "127.0.0.1 - - [04/Dec/2026:19:34:25 +0800] \"GET / HTTP/1.1\" 200 612 \"-\" \"curl/7.76.1\" \"-\"\n", 90) = 90 <0.000100>
+7     11:34:25.875632 close(11)         = 0 <0.000070>
+7     11:34:25.875789 setsockopt(3, SOL_TCP, TCP_NODELAY, [1], 4) = 0 <0.000060>
+7     11:34:25.875942 epoll_wait(8, [{events=EPOLLIN|EPOLLRDHUP, data=0x7281d83f21e0}], 512, 65000) = 1 <1.001378>
+7     11:34:26.877455 recvfrom(3, "", 1024, 0, NULL, NULL) = 0 <0.000079>
+7     11:34:26.877655 close(3)          = 0 <0.000109>
+7     11:34:26.877870 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f2010}], 512, -1) = 1 <0.006483>
+7     11:34:26.884465 accept4(6, {sa_family=AF_INET, sin_port=htons(49044), sin_addr=inet_addr("127.0.0.1")}, [112 => 16], SOCK_NONBLOCK) = 3 <0.000063>
+7     11:34:26.884615 epoll_ctl(8, EPOLL_CTL_ADD, 3, {events=EPOLLIN|EPOLLRDHUP|EPOLLET, data=0x7281d83f21e1}) = 0 <0.000061>
+7     11:34:26.884751 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f21e1}], 512, 60000) = 1 <0.000052>
+7     11:34:26.884878 recvfrom(3, "GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\nUser-Agent: curl/7.76.1\r\nAccept: */*\r\n\r\n", 1024, 0, NULL, NULL) = 78 <0.000052>
+7     11:34:26.885023 stat("/usr/share/nginx/html/index.html", {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000061>
+7     11:34:26.885164 openat(AT_FDCWD, "/usr/share/nginx/html/index.html", O_RDONLY|O_NONBLOCK) = 11 <0.000059>
+7     11:34:26.885295 fstat(11, {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000051>
+7     11:34:26.885426 writev(3, [{iov_base="HTTP/1.1 200 OK\r\nServer: nginx/1.18.0\r\nDate: Fri, 04 Dec 2026 11:34:26 GMT\r\nContent-Type: text/html\r\nContent-Length: 612\r\nLast-Modified: Tue, 21 Apr 2020 12:43:12 GMT\r\nConnection: keep-alive\r\nETag: \"5e9eea60-264\"\r\nAccept-Ranges: bytes\r\n\r\n", iov_len=238}], 1) = 238 <0.000089>
+7     11:34:26.885590 sendfile(3, 11, [0] => [612], 612) = 612 <0.000078>
+7     11:34:26.885762 write(5, "127.0.0.1 - - [04/Dec/2026:19:34:26 +0800] \"GET / HTTP/1.1\" 200 612 \"-\" \"curl/7.76.1\" \"-\"\n", 90) = 90 <0.000105>
+7     11:34:26.885975 close(11)         = 0 <0.000070>
+7     11:34:26.886124 setsockopt(3, SOL_TCP, TCP_NODELAY, [1], 4) = 0 <0.000053>
+7     11:34:26.886256 epoll_wait(8, [{events=EPOLLIN|EPOLLRDHUP, data=0x7281d83f21e1}], 512, 65000) = 1 <1.001557>
+7     11:34:27.888034 recvfrom(3, "", 1024, 0, NULL, NULL) = 0 <0.000088>
+7     11:34:27.888249 close(3)          = 0 <0.000166>
+7     11:34:27.888535 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f2010}], 512, -1) = 1 <0.006094>
+7     11:34:27.894725 accept4(6, {sa_family=AF_INET, sin_port=htons(49046), sin_addr=inet_addr("127.0.0.1")}, [112 => 16], SOCK_NONBLOCK) = 3 <0.000079>
+7     11:34:27.894900 epoll_ctl(8, EPOLL_CTL_ADD, 3, {events=EPOLLIN|EPOLLRDHUP|EPOLLET, data=0x7281d83f21e0}) = 0 <0.000056>
+7     11:34:27.895034 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f21e0}], 512, 60000) = 1 <0.000052>
+7     11:34:27.895160 recvfrom(3, "GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\nUser-Agent: curl/7.76.1\r\nAccept: */*\r\n\r\n", 1024, 0, NULL, NULL) = 78 <0.000055>
+7     11:34:27.895322 stat("/usr/share/nginx/html/index.html", {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000063>
+7     11:34:27.895474 openat(AT_FDCWD, "/usr/share/nginx/html/index.html", O_RDONLY|O_NONBLOCK) = 11 <0.000060>
+7     11:34:27.895617 fstat(11, {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000055>
+7     11:34:27.895756 writev(3, [{iov_base="HTTP/1.1 200 OK\r\nServer: nginx/1.18.0\r\nDate: Fri, 04 Dec 2026 11:34:27 GMT\r\nContent-Type: text/html\r\nContent-Length: 612\r\nLast-Modified: Tue, 21 Apr 2020 12:43:12 GMT\r\nConnection: keep-alive\r\nETag: \"5e9eea60-264\"\r\nAccept-Ranges: bytes\r\n\r\n", iov_len=238}], 1) = 238 <0.000115>
+7     11:34:27.895966 sendfile(3, 11, [0] => [612], 612) = 612 <0.000094>
+7     11:34:27.896176 write(5, "127.0.0.1 - - [04/Dec/2026:19:34:27 +0800] \"GET / HTTP/1.1\" 200 612 \"-\" \"curl/7.76.1\" \"-\"\n", 90) = 90 <0.000071>
+7     11:34:27.896350 close(11)         = 0 <0.000111>
+7     11:34:27.896551 setsockopt(3, SOL_TCP, TCP_NODELAY, [1], 4) = 0 <0.000063>
+7     11:34:27.896708 epoll_wait(8, [{events=EPOLLIN|EPOLLRDHUP, data=0x7281d83f21e0}], 512, 65000) = 1 <1.001045>
+7     11:34:28.897921 recvfrom(3, "", 1024, 0, NULL, NULL) = 0 <0.000070>
+7     11:34:28.898108 close(3)          = 0 <0.000134>
+7     11:34:28.898323 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f2010}], 512, -1) = 1 <0.006502>
+7     11:34:28.904922 accept4(6, {sa_family=AF_INET, sin_port=htons(49050), sin_addr=inet_addr("127.0.0.1")}, [112 => 16], SOCK_NONBLOCK) = 3 <0.000062>
+7     11:34:28.905076 epoll_ctl(8, EPOLL_CTL_ADD, 3, {events=EPOLLIN|EPOLLRDHUP|EPOLLET, data=0x7281d83f21e1}) = 0 <0.000065>
+7     11:34:28.905222 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f21e1}], 512, 60000) = 1 <0.000060>
+7     11:34:28.905373 recvfrom(3, "GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\nUser-Agent: curl/7.76.1\r\nAccept: */*\r\n\r\n", 1024, 0, NULL, NULL) = 78 <0.000054>
+7     11:34:28.905530 stat("/usr/share/nginx/html/index.html", {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000071>
+7     11:34:28.905696 openat(AT_FDCWD, "/usr/share/nginx/html/index.html", O_RDONLY|O_NONBLOCK) = 11 <0.000064>
+7     11:34:28.905833 fstat(11, {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000051>
+7     11:34:28.905965 writev(3, [{iov_base="HTTP/1.1 200 OK\r\nServer: nginx/1.18.0\r\nDate: Fri, 04 Dec 2026 11:34:28 GMT\r\nContent-Type: text/html\r\nContent-Length: 612\r\nLast-Modified: Tue, 21 Apr 2020 12:43:12 GMT\r\nConnection: keep-alive\r\nETag: \"5e9eea60-264\"\r\nAccept-Ranges: bytes\r\n\r\n", iov_len=238}], 1) = 238 <0.000088>
+7     11:34:28.906130 sendfile(3, 11, [0] => [612], 612) = 612 <0.000105>
+7     11:34:28.906337 write(5, "127.0.0.1 - - [04/Dec/2026:19:34:28 +0800] \"GET / HTTP/1.1\" 200 612 \"-\" \"curl/7.76.1\" \"-\"\n", 90) = 90 <0.000095>
+7     11:34:28.906526 close(11)         = 0 <0.000056>
+7     11:34:28.906640 setsockopt(3, SOL_TCP, TCP_NODELAY, [1], 4) = 0 <0.000059>
+7     11:34:28.906782 epoll_wait(8, [{events=EPOLLIN|EPOLLRDHUP, data=0x7281d83f21e1}], 512, 65000) = 1 <1.001653>
+7     11:34:29.908605 recvfrom(3, "", 1024, 0, NULL, NULL) = 0 <0.000082>
+7     11:34:29.908803 close(3)          = 0 <0.000100>
+7     11:34:29.908984 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f2010}], 512, -1) = 1 <0.006070>
+7     11:34:29.915152 accept4(6, {sa_family=AF_INET, sin_port=htons(49054), sin_addr=inet_addr("127.0.0.1")}, [112 => 16], SOCK_NONBLOCK) = 3 <0.000069>
+7     11:34:29.915318 epoll_ctl(8, EPOLL_CTL_ADD, 3, {events=EPOLLIN|EPOLLRDHUP|EPOLLET, data=0x7281d83f21e0}) = 0 <0.000057>
+7     11:34:29.915449 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f21e0}], 512, 60000) = 1 <0.000051>
+7     11:34:29.915558 recvfrom(3, "GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\nUser-Agent: curl/7.76.1\r\nAccept: */*\r\n\r\n", 1024, 0, NULL, NULL) = 78 <0.000052>
+7     11:34:29.915703 stat("/usr/share/nginx/html/index.html", {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000058>
+7     11:34:29.915839 openat(AT_FDCWD, "/usr/share/nginx/html/index.html", O_RDONLY|O_NONBLOCK) = 11 <0.000063>
+7     11:34:29.915974 fstat(11, {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000055>
+7     11:34:29.916144 writev(3, [{iov_base="HTTP/1.1 200 OK\r\nServer: nginx/1.18.0\r\nDate: Fri, 04 Dec 2026 11:34:29 GMT\r\nContent-Type: text/html\r\nContent-Length: 612\r\nLast-Modified: Tue, 21 Apr 2020 12:43:12 GMT\r\nConnection: keep-alive\r\nETag: \"5e9eea60-264\"\r\nAccept-Ranges: bytes\r\n\r\n", iov_len=238}], 1) = 238 <0.000091>
+7     11:34:29.916316 sendfile(3, 11, [0] => [612], 612) = 612 <0.000074>
+7     11:34:29.916478 write(5, "127.0.0.1 - - [04/Dec/2026:19:34:29 +0800] \"GET / HTTP/1.1\" 200 612 \"-\" \"curl/7.76.1\" \"-\"\n", 90) = 90 <0.000093>
+7     11:34:29.916656 close(11)         = 0 <0.000071>
+7     11:34:29.916818 setsockopt(3, SOL_TCP, TCP_NODELAY, [1], 4) = 0 <0.000060>
+7     11:34:29.916956 epoll_wait(8, [{events=EPOLLIN|EPOLLRDHUP, data=0x7281d83f21e0}], 512, 65000) = 1 <1.000594>
+7     11:34:30.917656 recvfrom(3, "", 1024, 0, NULL, NULL) = 0 <0.000069>
+7     11:34:30.917853 close(3)          = 0 <0.000095>
+7     11:34:30.918032 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f2010}], 512, -1) = 1 <0.007149>
+7     11:34:30.925299 accept4(6, {sa_family=AF_INET, sin_port=htons(49060), sin_addr=inet_addr("127.0.0.1")}, [112 => 16], SOCK_NONBLOCK) = 3 <0.000068>
+7     11:34:30.925465 epoll_ctl(8, EPOLL_CTL_ADD, 3, {events=EPOLLIN|EPOLLRDHUP|EPOLLET, data=0x7281d83f21e1}) = 0 <0.000059>
+7     11:34:30.925604 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f21e1}], 512, 60000) = 1 <0.000052>
+7     11:34:30.925740 recvfrom(3, "GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\nUser-Agent: curl/7.76.1\r\nAccept: */*\r\n\r\n", 1024, 0, NULL, NULL) = 78 <0.000058>
+7     11:34:30.925906 stat("/usr/share/nginx/html/index.html", {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000064>
+7     11:34:30.926064 openat(AT_FDCWD, "/usr/share/nginx/html/index.html", O_RDONLY|O_NONBLOCK) = 11 <0.000060>
+7     11:34:30.926197 fstat(11, {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000051>
+7     11:34:30.926335 writev(3, [{iov_base="HTTP/1.1 200 OK\r\nServer: nginx/1.18.0\r\nDate: Fri, 04 Dec 2026 11:34:30 GMT\r\nContent-Type: text/html\r\nContent-Length: 612\r\nLast-Modified: Tue, 21 Apr 2020 12:43:12 GMT\r\nConnection: keep-alive\r\nETag: \"5e9eea60-264\"\r\nAccept-Ranges: bytes\r\n\r\n", iov_len=238}], 1) = 238 <0.000093>
+7     11:34:30.926532 sendfile(3, 11, [0] => [612], 612) = 612 <0.000086>
+7     11:34:30.926715 write(5, "127.0.0.1 - - [04/Dec/2026:19:34:30 +0800] \"GET / HTTP/1.1\" 200 612 \"-\" \"curl/7.76.1\" \"-\"\n", 90) = 90 <0.000083>
+7     11:34:30.926902 close(11)         = 0 <0.000067>
+7     11:34:30.927048 setsockopt(3, SOL_TCP, TCP_NODELAY, [1], 4) = 0 <0.000061>
+7     11:34:30.927191 epoll_wait(8, [{events=EPOLLIN|EPOLLRDHUP, data=0x7281d83f21e1}], 512, 65000) = 1 <1.001293>
+7     11:34:31.928651 recvfrom(3, "", 1024, 0, NULL, NULL) = 0 <0.000091>
+7     11:34:31.928878 close(3)          = 0 <0.000107>
+7     11:34:31.929073 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f2010}], 512, -1) = 1 <0.006196>
+7     11:34:31.935362 accept4(6, {sa_family=AF_INET, sin_port=htons(49068), sin_addr=inet_addr("127.0.0.1")}, [112 => 16], SOCK_NONBLOCK) = 3 <0.000089>
+7     11:34:31.935546 epoll_ctl(8, EPOLL_CTL_ADD, 3, {events=EPOLLIN|EPOLLRDHUP|EPOLLET, data=0x7281d83f21e0}) = 0 <0.000057>
+7     11:34:31.935678 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f21e0}], 512, 60000) = 1 <0.000051>
+7     11:34:31.935803 recvfrom(3, "GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\nUser-Agent: curl/7.76.1\r\nAccept: */*\r\n\r\n", 1024, 0, NULL, NULL) = 78 <0.000052>
+7     11:34:31.935969 stat("/usr/share/nginx/html/index.html", {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000060>
+7     11:34:31.936136 openat(AT_FDCWD, "/usr/share/nginx/html/index.html", O_RDONLY|O_NONBLOCK) = 11 <0.000071>
+7     11:34:31.936287 fstat(11, {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000051>
+7     11:34:31.936418 writev(3, [{iov_base="HTTP/1.1 200 OK\r\nServer: nginx/1.18.0\r\nDate: Fri, 04 Dec 2026 11:34:31 GMT\r\nContent-Type: text/html\r\nContent-Length: 612\r\nLast-Modified: Tue, 21 Apr 2020 12:43:12 GMT\r\nConnection: keep-alive\r\nETag: \"5e9eea60-264\"\r\nAccept-Ranges: bytes\r\n\r\n", iov_len=238}], 1) = 238 <0.000088>
+7     11:34:31.936583 sendfile(3, 11, [0] => [612], 612) = 612 <0.000105>
+7     11:34:31.936788 write(5, "127.0.0.1 - - [04/Dec/2026:19:34:31 +0800] \"GET / HTTP/1.1\" 200 612 \"-\" \"curl/7.76.1\" \"-\"\n", 90) = 90 <0.000083>
+7     11:34:31.936961 close(11)         = 0 <0.000072>
+7     11:34:31.937113 setsockopt(3, SOL_TCP, TCP_NODELAY, [1], 4) = 0 <0.000062>
+7     11:34:31.937262 epoll_wait(8, [{events=EPOLLIN|EPOLLRDHUP, data=0x7281d83f21e0}], 512, 65000) = 1 <1.000845>
+7     11:34:32.938241 recvfrom(3, "", 1024, 0, NULL, NULL) = 0 <0.000079>
+7     11:34:32.938435 close(3)          = 0 <0.000107>
+7     11:34:32.938631 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f2010}], 512, -1) = 1 <0.006870>
+7     11:34:32.945592 accept4(6, {sa_family=AF_INET, sin_port=htons(49072), sin_addr=inet_addr("127.0.0.1")}, [112 => 16], SOCK_NONBLOCK) = 3 <0.000087>
+7     11:34:32.945771 epoll_ctl(8, EPOLL_CTL_ADD, 3, {events=EPOLLIN|EPOLLRDHUP|EPOLLET, data=0x7281d83f21e1}) = 0 <0.000086>
+7     11:34:32.945933 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f21e1}], 512, 60000) = 1 <0.000052>
+7     11:34:32.946061 recvfrom(3, "GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\nUser-Agent: curl/7.76.1\r\nAccept: */*\r\n\r\n", 1024, 0, NULL, NULL) = 78 <0.000055>
+7     11:34:32.946221 stat("/usr/share/nginx/html/index.html", {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000059>
+7     11:34:32.946384 openat(AT_FDCWD, "/usr/share/nginx/html/index.html", O_RDONLY|O_NONBLOCK) = 11 <0.000060>
+7     11:34:32.946516 fstat(11, {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000051>
+7     11:34:32.946657 writev(3, [{iov_base="HTTP/1.1 200 OK\r\nServer: nginx/1.18.0\r\nDate: Fri, 04 Dec 2026 11:34:32 GMT\r\nContent-Type: text/html\r\nContent-Length: 612\r\nLast-Modified: Tue, 21 Apr 2020 12:43:12 GMT\r\nConnection: keep-alive\r\nETag: \"5e9eea60-264\"\r\nAccept-Ranges: bytes\r\n\r\n", iov_len=238}], 1) = 238 <0.000105>
+7     11:34:32.946855 sendfile(3, 11, [0] => [612], 612) = 612 <0.000108>
+7     11:34:32.947067 write(5, "127.0.0.1 - - [04/Dec/2026:19:34:32 +0800] \"GET / HTTP/1.1\" 200 612 \"-\" \"curl/7.76.1\" \"-\"\n", 90) = 90 <0.000112>
+7     11:34:32.947276 close(11)         = 0 <0.000066>
+7     11:34:32.947422 setsockopt(3, SOL_TCP, TCP_NODELAY, [1], 4) = 0 <0.000055>
+7     11:34:32.947562 epoll_wait(8, [{events=EPOLLIN|EPOLLRDHUP, data=0x7281d83f21e1}], 512, 65000) = 1 <1.001178>
+7     11:34:33.948905 recvfrom(3, "", 1024, 0, NULL, NULL) = 0 <0.000074>
+7     11:34:33.949099 close(3)          = 0 <0.000088>
+7     11:34:33.949277 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f2010}], 512, -1) = 1 <0.006264>
+7     11:34:33.955643 accept4(6, {sa_family=AF_INET, sin_port=htons(49082), sin_addr=inet_addr("127.0.0.1")}, [112 => 16], SOCK_NONBLOCK) = 3 <0.000072>
+7     11:34:33.955815 epoll_ctl(8, EPOLL_CTL_ADD, 3, {events=EPOLLIN|EPOLLRDHUP|EPOLLET, data=0x7281d83f21e0}) = 0 <0.000054>
+7     11:34:33.955940 epoll_wait(8, [{events=EPOLLIN, data=0x7281d83f21e0}], 512, 60000) = 1 <0.000053>
+7     11:34:33.956094 recvfrom(3, "GET / HTTP/1.1\r\nHost: 127.0.0.1:8080\r\nUser-Agent: curl/7.76.1\r\nAccept: */*\r\n\r\n", 1024, 0, NULL, NULL) = 78 <0.000085>
+7     11:34:33.956316 stat("/usr/share/nginx/html/index.html", {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000058>
+7     11:34:33.956452 openat(AT_FDCWD, "/usr/share/nginx/html/index.html", O_RDONLY|O_NONBLOCK) = 11 <0.000058>
+7     11:34:33.956580 fstat(11, {st_mode=S_IFREG|0644, st_size=612, ...}) = 0 <0.000048>
+7     11:34:33.956706 writev(3, [{iov_base="HTTP/1.1 200 OK\r\nServer: nginx/1.18.0\r\nDate: Fri, 04 Dec 2026 11:34:33 GMT\r\nContent-Type: text/html\r\nContent-Length: 612\r\nLast-Modified: Tue, 21 Apr 2020 12:43:12 GMT\r\nConnection: keep-alive\r\nETag: \"5e9eea60-264\"\r\nAccept-Ranges: bytes\r\n\r\n", iov_len=238}], 1) = 238 <0.000085>
+7     11:34:33.956866 sendfile(3, 11, [0] => [612], 612) = 612 <0.000076>
+7     11:34:33.957029 write(5, "127.0.0.1 - - [04/Dec/2026:19:34:33 +0800] \"GET / HTTP/1.1\" 200 612 \"-\" \"curl/7.76.1\" \"-\"\n", 90) = 90 <0.000079>
+7     11:34:33.957213 close(11)         = 0 <0.000068>
+7     11:34:33.957359 setsockopt(3, SOL_TCP, TCP_NODELAY, [1], 4) = 0 <0.000054>
+7     11:34:33.957495 epoll_wait(8, [{events=EPOLLIN|EPOLLRDHUP, data=0x7281d83f21e0}], 512, 65000) = 1 <1.001304>
+7     11:34:34.958928 recvfrom(3, "", 1024, 0, NULL, NULL) = 0 <0.000087>
+7     11:34:34.959133 close(3)          = 0 <0.000105>
+7     11:34:34.959337 epoll_wait(8 <detached ...>

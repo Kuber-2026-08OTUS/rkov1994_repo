@@ -1,0 +1,52 @@
+Name:             nginx-distroless
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             kubernetes-debug-m02/192.168.67.3
+Start Time:       Fri, 04 Dec 2026 14:17:43 +0300
+Labels:           app=nginx-distroless
+Annotations:      <none>
+Status:           Running
+IP:               10.244.1.2
+IPs:
+  IP:  10.244.1.2
+Containers:
+  nginx:
+    Container ID:   containerd://cae133e71deb9faf7c6f8921c8522642acf1dd3190963d89dd3d13e619ca3486
+    Image:          kyos0109/nginx-distroless:latest
+    Image ID:       docker.io/kyos0109/nginx-distroless@sha256:43bdd5083eecd575c360a0c92a28226ba46ddae150443b7f1a54b1324952e685
+    Port:           80/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Running
+      Started:      Fri, 04 Dec 2026 14:17:47 +0300
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-l6dh9 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-l6dh9:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  32s   default-scheduler  Successfully assigned default/nginx-distroless to kubernetes-debug-m02
+  Normal  Pulling    31s   kubelet            Pulling image "kyos0109/nginx-distroless:latest"
+  Normal  Pulled     28s   kubelet            Successfully pulled image "kyos0109/nginx-distroless:latest" in 3.544s (3.544s including waiting). Image size: 14093151 bytes.
+  Normal  Created    28s   kubelet            Created container: nginx
+  Normal  Started    28s   kubelet            Started container nginx
