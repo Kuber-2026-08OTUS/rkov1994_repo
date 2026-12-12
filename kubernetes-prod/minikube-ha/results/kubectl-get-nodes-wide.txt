@@ -1,0 +1,4 @@
+NAME                STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                              CONTAINER-RUNTIME
+kubernetes-ha       Ready    control-plane   42m   v1.37.4   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+kubernetes-ha-m02   Ready    control-plane   42m   v1.37.4   192.168.49.3   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+kubernetes-ha-m03   Ready    control-plane   41m   v1.37.4   192.168.49.4   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4

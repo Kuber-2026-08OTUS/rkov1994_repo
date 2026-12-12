@@ -1,0 +1,5 @@
+NAMESPACE      NAME                       READY   STATUS    RESTARTS   AGE     IP             NODE                  NOMINATED NODE   READINESS GATES
+default        nginx-747d4c55d8-fh7n7     1/1     Running   0          117m    10.244.2.2     kubernetes-prod-m03   <none>           <none>
+kube-flannel   kube-flannel-ds-sc7q9      1/1     Running   0          119m    192.168.49.4   kubernetes-prod-m03   <none>           <none>
+kube-system    coredns-559f6c778d-szj9f   1/1     Running   0          5m42s   10.244.2.3     kubernetes-prod-m03   <none>           <none>
+kube-system    kube-proxy-9w6rk           1/1     Running   0          38m     192.168.49.4   kubernetes-prod-m03   <none>           <none>

@@ -1,0 +1,18 @@
+NAMESPACE      NAME                                      READY   STATUS    RESTARTS   AGE   IP             NODE                  NOMINATED NODE   READINESS GATES
+default        nginx-747d4c55d8-74xzr                    1/1     Running   0          55m   10.244.1.2     kubernetes-prod-m02   <none>           <none>
+default        nginx-747d4c55d8-fh7n7                    1/1     Running   0          55m   10.244.2.2     kubernetes-prod-m03   <none>           <none>
+default        nginx-747d4c55d8-s6rgg                    1/1     Running   0          55m   10.244.3.2     kubernetes-prod-m04   <none>           <none>
+kube-flannel   kube-flannel-ds-6ndnx                     1/1     Running   0          58m   192.168.49.2   kubernetes-prod       <none>           <none>
+kube-flannel   kube-flannel-ds-8ktcw                     1/1     Running   0          58m   192.168.49.3   kubernetes-prod-m02   <none>           <none>
+kube-flannel   kube-flannel-ds-dnmjg                     1/1     Running   0          57m   192.168.49.5   kubernetes-prod-m04   <none>           <none>
+kube-flannel   kube-flannel-ds-sc7q9                     1/1     Running   0          57m   192.168.49.4   kubernetes-prod-m03   <none>           <none>
+kube-system    coredns-589f44dc88-hntsn                  1/1     Running   0          58m   10.244.0.2     kubernetes-prod       <none>           <none>
+kube-system    etcd-kubernetes-prod                      1/1     Running   0          58m   192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-apiserver-kubernetes-prod            1/1     Running   0          58m   192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-controller-manager-kubernetes-prod   1/1     Running   0          58m   192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-proxy-2q95c                          1/1     Running   0          57m   192.168.49.5   kubernetes-prod-m04   <none>           <none>
+kube-system    kube-proxy-fttct                          1/1     Running   0          58m   192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-proxy-ngtzx                          1/1     Running   0          58m   192.168.49.3   kubernetes-prod-m02   <none>           <none>
+kube-system    kube-proxy-shck4                          1/1     Running   0          57m   192.168.49.4   kubernetes-prod-m03   <none>           <none>
+kube-system    kube-scheduler-kubernetes-prod            1/1     Running   0          58m   192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    storage-provisioner                       1/1     Running   0          58m   192.168.49.2   kubernetes-prod       <none>           <none>

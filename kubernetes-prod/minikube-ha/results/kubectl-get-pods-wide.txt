@@ -1,0 +1,29 @@
+NAMESPACE      NAME                                        READY   STATUS             RESTARTS        AGE    IP             NODE                NOMINATED NODE   READINESS GATES
+default        ha-nginx-6d99b9d4c4-qmwdk                   1/1     Running            0               4m9s   10.244.1.4     kubernetes-ha-m02   <none>           <none>
+default        ha-nginx-6d99b9d4c4-vl929                   1/1     Running            0               20m    10.244.0.4     kubernetes-ha       <none>           <none>
+default        ha-nginx-6d99b9d4c4-zlk5h                   1/1     Running            0               20m    10.244.1.2     kubernetes-ha-m02   <none>           <none>
+default        netcheck                                    1/1     Running            0               19m    10.244.1.3     kubernetes-ha-m02   <none>           <none>
+kube-flannel   kube-flannel-ds-85pql                       1/1     Running            0               42m    192.168.49.2   kubernetes-ha       <none>           <none>
+kube-flannel   kube-flannel-ds-m4gs5                       0/1     CrashLoopBackOff   4 (21s ago)     22m    192.168.49.4   kubernetes-ha-m03   <none>           <none>
+kube-flannel   kube-flannel-ds-v2tpb                       1/1     Running            0               42m    192.168.49.3   kubernetes-ha-m02   <none>           <none>
+kube-system    coredns-559f6c778d-w78qw                    1/1     Running            0               42m    10.244.0.3     kubernetes-ha       <none>           <none>
+kube-system    coredns-559f6c778d-xmfh4                    1/1     Running            0               42m    10.244.0.2     kubernetes-ha       <none>           <none>
+kube-system    etcd-kubernetes-ha                          1/1     Running            0               42m    192.168.49.2   kubernetes-ha       <none>           <none>
+kube-system    etcd-kubernetes-ha-m02                      1/1     Running            0               42m    192.168.49.3   kubernetes-ha-m02   <none>           <none>
+kube-system    etcd-kubernetes-ha-m03                      1/1     Running            1 (3m33s ago)   42m    192.168.49.4   kubernetes-ha-m03   <none>           <none>
+kube-system    kube-apiserver-kubernetes-ha                1/1     Running            0               42m    192.168.49.2   kubernetes-ha       <none>           <none>
+kube-system    kube-apiserver-kubernetes-ha-m02            1/1     Running            0               42m    192.168.49.3   kubernetes-ha-m02   <none>           <none>
+kube-system    kube-apiserver-kubernetes-ha-m03            1/1     Running            1 (3m33s ago)   42m    192.168.49.4   kubernetes-ha-m03   <none>           <none>
+kube-system    kube-controller-manager-kubernetes-ha       1/1     Running            0               42m    192.168.49.2   kubernetes-ha       <none>           <none>
+kube-system    kube-controller-manager-kubernetes-ha-m02   1/1     Running            0               42m    192.168.49.3   kubernetes-ha-m02   <none>           <none>
+kube-system    kube-controller-manager-kubernetes-ha-m03   1/1     Running            1 (3m33s ago)   42m    192.168.49.4   kubernetes-ha-m03   <none>           <none>
+kube-system    kube-proxy-2qfr2                            1/1     Running            1 (3m33s ago)   26m    192.168.49.4   kubernetes-ha-m03   <none>           <none>
+kube-system    kube-proxy-7jdkq                            1/1     Running            0               42m    192.168.49.3   kubernetes-ha-m02   <none>           <none>
+kube-system    kube-proxy-lwv9j                            1/1     Running            0               42m    192.168.49.2   kubernetes-ha       <none>           <none>
+kube-system    kube-scheduler-kubernetes-ha                1/1     Running            0               42m    192.168.49.2   kubernetes-ha       <none>           <none>
+kube-system    kube-scheduler-kubernetes-ha-m02            1/1     Running            0               42m    192.168.49.3   kubernetes-ha-m02   <none>           <none>
+kube-system    kube-scheduler-kubernetes-ha-m03            1/1     Running            1 (3m33s ago)   42m    192.168.49.4   kubernetes-ha-m03   <none>           <none>
+kube-system    kube-vip-kubernetes-ha                      1/1     Running            0               42m    192.168.49.2   kubernetes-ha       <none>           <none>
+kube-system    kube-vip-kubernetes-ha-m02                  1/1     Running            0               42m    192.168.49.3   kubernetes-ha-m02   <none>           <none>
+kube-system    kube-vip-kubernetes-ha-m03                  1/1     Running            1 (3m33s ago)   42m    192.168.49.4   kubernetes-ha-m03   <none>           <none>
+kube-system    storage-provisioner                         1/1     Running            0               42m    192.168.49.2   kubernetes-ha       <none>           <none>

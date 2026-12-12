@@ -1,0 +1,7 @@
+node/kubernetes-prod-m02 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-flannel/kube-flannel-ds-8ktcw, kube-system/kube-proxy-tfxh6
+evicting pod kube-system/coredns-559f6c778d-f8pgz
+evicting pod default/nginx-747d4c55d8-74xzr
+pod/nginx-747d4c55d8-74xzr evicted
+pod/coredns-559f6c778d-f8pgz evicted
+node/kubernetes-prod-m02 drained

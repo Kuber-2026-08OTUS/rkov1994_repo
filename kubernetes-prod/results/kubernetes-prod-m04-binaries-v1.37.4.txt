@@ -1,0 +1,4 @@
+v1.37.4
+Kubernetes v1.37.4
+Client Version: v1.37.4
+Kustomize Version: v5.8.1

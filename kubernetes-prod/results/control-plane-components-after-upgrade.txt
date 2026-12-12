@@ -1,0 +1,11 @@
+NAME                                      IMAGE
+coredns-559f6c778d-f8pgz                  registry.k8s.io/coredns/coredns:v1.14.6
+etcd-kubernetes-prod                      registry.k8s.io/etcd:3.7.0-0
+kube-apiserver-kubernetes-prod            registry.k8s.io/kube-apiserver:v1.37.4
+kube-controller-manager-kubernetes-prod   registry.k8s.io/kube-controller-manager:v1.37.4
+kube-proxy-4hh24                          registry.k8s.io/kube-proxy:v1.37.4
+kube-proxy-9w6rk                          registry.k8s.io/kube-proxy:v1.37.4
+kube-proxy-tfxh6                          registry.k8s.io/kube-proxy:v1.37.4
+kube-proxy-tz8mq                          registry.k8s.io/kube-proxy:v1.37.4
+kube-scheduler-kubernetes-prod            registry.k8s.io/kube-scheduler:v1.37.4
+storage-provisioner                       gcr.io/k8s-minikube/storage-provisioner:v5

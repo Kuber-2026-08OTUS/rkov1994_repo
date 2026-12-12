@@ -1,0 +1,3 @@
+active
+Kubernetes v1.37.4
+ExecStart={ path=/var/lib/minikube/binaries/v1.37.4/kubelet ; argv[]=/var/lib/minikube/binaries/v1.37.4/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --config=/var/lib/kubelet/config.yaml --hostname-override=kubernetes-prod-m04 --kubeconfig=/etc/kubernetes/kubelet.conf --node-ip=192.168.49.5 ; ignore_errors=no ; start_time=[Sat 2026-12-12 08:39:43 UTC] ; stop_time=[n/a] ; pid=31890 ; code=(null) ; status=0/0 }
