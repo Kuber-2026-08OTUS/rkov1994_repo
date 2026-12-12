@@ -1,0 +1,10 @@
+===== DOWNLOAD KUBELET =====
+kubelet: OK
+===== DOWNLOAD KUBECTL =====
+kubectl: OK
+===== INSTALL BINARIES =====
+===== VERIFY VERSIONS =====
+Kubernetes v1.37.4
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+v1.37.4

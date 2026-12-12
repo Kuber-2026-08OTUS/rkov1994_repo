@@ -1,0 +1,35 @@
+Kubernetes component versions before upgrade
+Sat Dec 12 10:12:05 AM +03 2026
+
+========== kubernetes-prod ==========
+containerd containerd v2.3.4 db8809540e1a7a9da5d518876894933ff55692ab
+v1.36.8
+Kubernetes v1.36.8
+Client Version: v1.36.8
+Kustomize Version: v5.8.1
+active
+
+========== kubernetes-prod-m02 ==========
+containerd containerd v2.3.4 db8809540e1a7a9da5d518876894933ff55692ab
+v1.36.8
+Kubernetes v1.36.8
+Client Version: v1.36.8
+Kustomize Version: v5.8.1
+active
+
+========== kubernetes-prod-m03 ==========
+containerd containerd v2.3.4 db8809540e1a7a9da5d518876894933ff55692ab
+v1.36.8
+Kubernetes v1.36.8
+Client Version: v1.36.8
+Kustomize Version: v5.8.1
+active
+
+========== kubernetes-prod-m04 ==========
+containerd containerd v2.3.4 db8809540e1a7a9da5d518876894933ff55692ab
+v1.36.8
+Kubernetes v1.36.8
+Client Version: v1.36.8
+Kustomize Version: v5.8.1
+active
+

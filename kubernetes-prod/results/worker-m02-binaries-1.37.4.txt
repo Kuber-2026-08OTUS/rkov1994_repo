@@ -1,0 +1,12 @@
+===== DOWNLOAD kubeadm =====
+kubeadm: OK
+===== DOWNLOAD kubelet =====
+kubelet: OK
+===== DOWNLOAD kubectl =====
+kubectl: OK
+===== INSTALL BINARIES =====
+===== VERIFY VERSIONS =====
+v1.37.4
+Kubernetes v1.37.4
+Client Version: v1.37.4
+Kustomize Version: v5.8.1

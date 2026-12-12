@@ -1,0 +1,235 @@
+===== INITIAL CLUSTER STATE =====
+NAME                  STATUS   ROLES           AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                              CONTAINER-RUNTIME
+kubernetes-prod       Ready    control-plane   119m   v1.37.4   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+kubernetes-prod-m02   Ready    worker          119m   v1.37.4   192.168.49.3   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+kubernetes-prod-m03   Ready    worker          119m   v1.36.8   192.168.49.4   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+kubernetes-prod-m04   Ready    worker          118m   v1.36.8   192.168.49.5   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+
+======================================================
+STARTING UPGRADE: kubernetes-prod-m03
+======================================================
+NAMESPACE      NAME                       READY   STATUS    RESTARTS   AGE     IP             NODE                  NOMINATED NODE   READINESS GATES
+default        nginx-747d4c55d8-fh7n7     1/1     Running   0          117m    10.244.2.2     kubernetes-prod-m03   <none>           <none>
+kube-flannel   kube-flannel-ds-sc7q9      1/1     Running   0          119m    192.168.49.4   kubernetes-prod-m03   <none>           <none>
+kube-system    coredns-559f6c778d-szj9f   1/1     Running   0          5m42s   10.244.2.3     kubernetes-prod-m03   <none>           <none>
+kube-system    kube-proxy-9w6rk           1/1     Running   0          38m     192.168.49.4   kubernetes-prod-m03   <none>           <none>
+===== DRAIN kubernetes-prod-m03 =====
+node/kubernetes-prod-m03 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-flannel/kube-flannel-ds-sc7q9, kube-system/kube-proxy-9w6rk
+evicting pod kube-system/coredns-559f6c778d-szj9f
+evicting pod default/nginx-747d4c55d8-fh7n7
+pod/nginx-747d4c55d8-fh7n7 evicted
+pod/coredns-559f6c778d-szj9f evicted
+node/kubernetes-prod-m03 drained
+===== CHECK WORKLOADS =====
+deployment "nginx" successfully rolled out
+deployment "coredns" successfully rolled out
+===== INSTALL kubeadm ON kubernetes-prod-m03 =====
+kubeadm: OK
+===== INSTALL kubelet ON kubernetes-prod-m03 =====
+kubelet: OK
+===== INSTALL kubectl ON kubernetes-prod-m03 =====
+kubectl: OK
+v1.37.4
+Kubernetes v1.37.4
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+===== KUBEADM UPGRADE NODE: kubernetes-prod-m03 =====
+[upgrade] Reading configuration from the "kubeadm-config" ConfigMap in namespace "kube-system"...
+[upgrade] Use 'kubeadm init phase upload-config kubeadm --config your-config-file' to re-upload it.
+[upgrade/preflight] Running pre-flight checks
+[upgrade/preflight] Skipping prepull. Not a control plane node.
+[upgrade/control-plane] Skipping phase. Not a control plane node.
+[upgrade/kubeconfig] Skipping phase. Not a control plane node.
+W1212 08:39:02.547036   32065 postupgrade.go:105] Using temporary directory /etc/kubernetes/tmp/kubeadm-kubelet-config-2026-12-12-08-39-02 for kubelet config. To override it set the environment variable KUBEADM_UPGRADE_DRYRUN_DIR
+[upgrade] Backing up kubelet config file to /etc/kubernetes/tmp/kubeadm-kubelet-config-2026-12-12-08-39-02/config.yaml
+[patches] Applied patch of type "application/strategic-merge-patch+json" to target "kubeletconfiguration"
+[kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
+[upgrade/kubelet-config] The kubelet configuration for this node was successfully upgraded!
+[upgrade/addon] Skipping the addon/coredns phase. Not a control plane node.
+[upgrade/addon] Skipping the addon/kube-proxy phase. Not a control plane node.
+===== UPDATE KUBELET SYSTEMD: kubernetes-prod-m03 =====
+active
+Kubernetes v1.37.4
+ExecStart={ path=/var/lib/minikube/binaries/v1.37.4/kubelet ; argv[]=/var/lib/minikube/binaries/v1.37.4/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --config=/var/lib/kubelet/config.yaml --hostname-override=kubernetes-prod-m03 --kubeconfig=/etc/kubernetes/kubelet.conf --node-ip=192.168.49.4 ; ignore_errors=no ; start_time=[Sat 2026-12-12 08:39:03 UTC] ; stop_time=[n/a] ; pid=32131 ; code=(null) ; status=0/0 }
+Waiting for kubernetes-prod-m03 to report v1.37.4 and Ready...
+kubernetes-prod-m03: version=v1.37.4, Ready=True
+===== UNCORDON kubernetes-prod-m03 =====
+node/kubernetes-prod-m03 uncordoned
+Waiting for kubernetes-prod-m03 to report v1.37.4 and Ready...
+kubernetes-prod-m03: version=v1.37.4, Ready=True
+NAME                  STATUS   ROLES    AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                              CONTAINER-RUNTIME
+kubernetes-prod-m03   Ready    worker   120m   v1.37.4   192.168.49.4   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+NAMESPACE      NAME                                      READY   STATUS    RESTARTS        AGE     IP             NODE                  NOMINATED NODE   READINESS GATES
+default        nginx-747d4c55d8-s4kfs                    1/1     Running   0               51s     10.244.1.7     kubernetes-prod-m02   <none>           <none>
+default        nginx-747d4c55d8-s6rgg                    1/1     Running   0               118m    10.244.3.2     kubernetes-prod-m04   <none>           <none>
+default        nginx-747d4c55d8-zpm8f                    1/1     Running   0               6m33s   10.244.0.3     kubernetes-prod       <none>           <none>
+kube-flannel   kube-flannel-ds-6ndnx                     1/1     Running   0               120m    192.168.49.2   kubernetes-prod       <none>           <none>
+kube-flannel   kube-flannel-ds-8ktcw                     1/1     Running   0               120m    192.168.49.3   kubernetes-prod-m02   <none>           <none>
+kube-flannel   kube-flannel-ds-dnmjg                     1/1     Running   0               119m    192.168.49.5   kubernetes-prod-m04   <none>           <none>
+kube-flannel   kube-flannel-ds-sc7q9                     1/1     Running   0               120m    192.168.49.4   kubernetes-prod-m03   <none>           <none>
+kube-system    coredns-559f6c778d-mppvv                  1/1     Running   0               50s     10.244.1.8     kubernetes-prod-m02   <none>           <none>
+kube-system    etcd-kubernetes-prod                      1/1     Running   2 (9m57s ago)   9m57s   192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-apiserver-kubernetes-prod            1/1     Running   2 (9m57s ago)   9m57s   192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-controller-manager-kubernetes-prod   1/1     Running   2 (9m57s ago)   9m57s   192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-proxy-4hh24                          1/1     Running   0               39m     192.168.49.5   kubernetes-prod-m04   <none>           <none>
+kube-system    kube-proxy-9w6rk                          1/1     Running   0               39m     192.168.49.4   kubernetes-prod-m03   <none>           <none>
+kube-system    kube-proxy-tfxh6                          1/1     Running   0               39m     192.168.49.3   kubernetes-prod-m02   <none>           <none>
+kube-system    kube-proxy-tz8mq                          1/1     Running   0               39m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-scheduler-kubernetes-prod            1/1     Running   2 (9m57s ago)   9m57s   192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    storage-provisioner                       1/1     Running   2 (9m46s ago)   120m    192.168.49.2   kubernetes-prod       <none>           <none>
+SUCCESS: kubernetes-prod-m03 upgraded to v1.37.4
+
+======================================================
+STARTING UPGRADE: kubernetes-prod-m04
+======================================================
+NAMESPACE      NAME                     READY   STATUS    RESTARTS   AGE    IP             NODE                  NOMINATED NODE   READINESS GATES
+default        nginx-747d4c55d8-s6rgg   1/1     Running   0          118m   10.244.3.2     kubernetes-prod-m04   <none>           <none>
+kube-flannel   kube-flannel-ds-dnmjg    1/1     Running   0          119m   192.168.49.5   kubernetes-prod-m04   <none>           <none>
+kube-system    kube-proxy-4hh24         1/1     Running   0          39m    192.168.49.5   kubernetes-prod-m04   <none>           <none>
+===== DRAIN kubernetes-prod-m04 =====
+node/kubernetes-prod-m04 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-flannel/kube-flannel-ds-dnmjg, kube-system/kube-proxy-4hh24
+evicting pod default/nginx-747d4c55d8-s6rgg
+pod/nginx-747d4c55d8-s6rgg evicted
+node/kubernetes-prod-m04 drained
+===== CHECK WORKLOADS =====
+deployment "nginx" successfully rolled out
+deployment "coredns" successfully rolled out
+===== INSTALL kubeadm ON kubernetes-prod-m04 =====
+kubeadm: OK
+===== INSTALL kubelet ON kubernetes-prod-m04 =====
+kubelet: OK
+===== INSTALL kubectl ON kubernetes-prod-m04 =====
+kubectl: OK
+v1.37.4
+Kubernetes v1.37.4
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+===== KUBEADM UPGRADE NODE: kubernetes-prod-m04 =====
+[upgrade] Reading configuration from the "kubeadm-config" ConfigMap in namespace "kube-system"...
+[upgrade] Use 'kubeadm init phase upload-config kubeadm --config your-config-file' to re-upload it.
+[upgrade/preflight] Running pre-flight checks
+[upgrade/preflight] Skipping prepull. Not a control plane node.
+[upgrade/control-plane] Skipping phase. Not a control plane node.
+[upgrade/kubeconfig] Skipping phase. Not a control plane node.
+W1212 08:39:42.451530   31810 postupgrade.go:105] Using temporary directory /etc/kubernetes/tmp/kubeadm-kubelet-config-2026-12-12-08-39-42 for kubelet config. To override it set the environment variable KUBEADM_UPGRADE_DRYRUN_DIR
+[upgrade] Backing up kubelet config file to /etc/kubernetes/tmp/kubeadm-kubelet-config-2026-12-12-08-39-42/config.yaml
+[patches] Applied patch of type "application/strategic-merge-patch+json" to target "kubeletconfiguration"
+[kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
+[upgrade/kubelet-config] The kubelet configuration for this node was successfully upgraded!
+[upgrade/addon] Skipping the addon/coredns phase. Not a control plane node.
+[upgrade/addon] Skipping the addon/kube-proxy phase. Not a control plane node.
+===== UPDATE KUBELET SYSTEMD: kubernetes-prod-m04 =====
+active
+Kubernetes v1.37.4
+ExecStart={ path=/var/lib/minikube/binaries/v1.37.4/kubelet ; argv[]=/var/lib/minikube/binaries/v1.37.4/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --config=/var/lib/kubelet/config.yaml --hostname-override=kubernetes-prod-m04 --kubeconfig=/etc/kubernetes/kubelet.conf --node-ip=192.168.49.5 ; ignore_errors=no ; start_time=[Sat 2026-12-12 08:39:43 UTC] ; stop_time=[n/a] ; pid=31890 ; code=(null) ; status=0/0 }
+Waiting for kubernetes-prod-m04 to report v1.37.4 and Ready...
+kubernetes-prod-m04: version=v1.37.4, Ready=True
+===== UNCORDON kubernetes-prod-m04 =====
+node/kubernetes-prod-m04 uncordoned
+Waiting for kubernetes-prod-m04 to report v1.37.4 and Ready...
+kubernetes-prod-m04: version=v1.37.4, Ready=True
+NAME                  STATUS   ROLES    AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                              CONTAINER-RUNTIME
+kubernetes-prod-m04   Ready    worker   120m   v1.37.4   192.168.49.5   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+NAMESPACE      NAME                                      READY   STATUS    RESTARTS      AGE     IP             NODE                  NOMINATED NODE   READINESS GATES
+default        nginx-747d4c55d8-64hr9                    1/1     Running   0             39s     10.244.2.4     kubernetes-prod-m03   <none>           <none>
+default        nginx-747d4c55d8-s4kfs                    1/1     Running   0             91s     10.244.1.7     kubernetes-prod-m02   <none>           <none>
+default        nginx-747d4c55d8-zpm8f                    1/1     Running   0             7m13s   10.244.0.3     kubernetes-prod       <none>           <none>
+kube-flannel   kube-flannel-ds-6ndnx                     1/1     Running   0             121m    192.168.49.2   kubernetes-prod       <none>           <none>
+kube-flannel   kube-flannel-ds-8ktcw                     1/1     Running   0             121m    192.168.49.3   kubernetes-prod-m02   <none>           <none>
+kube-flannel   kube-flannel-ds-dnmjg                     1/1     Running   0             120m    192.168.49.5   kubernetes-prod-m04   <none>           <none>
+kube-flannel   kube-flannel-ds-sc7q9                     1/1     Running   0             120m    192.168.49.4   kubernetes-prod-m03   <none>           <none>
+kube-system    coredns-559f6c778d-mppvv                  1/1     Running   0             90s     10.244.1.8     kubernetes-prod-m02   <none>           <none>
+kube-system    etcd-kubernetes-prod                      1/1     Running   2 (10m ago)   10m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-apiserver-kubernetes-prod            1/1     Running   2 (10m ago)   10m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-controller-manager-kubernetes-prod   1/1     Running   2 (10m ago)   10m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-proxy-4hh24                          1/1     Running   0             40m     192.168.49.5   kubernetes-prod-m04   <none>           <none>
+kube-system    kube-proxy-9w6rk                          1/1     Running   0             40m     192.168.49.4   kubernetes-prod-m03   <none>           <none>
+kube-system    kube-proxy-tfxh6                          1/1     Running   0             40m     192.168.49.3   kubernetes-prod-m02   <none>           <none>
+kube-system    kube-proxy-tz8mq                          1/1     Running   0             40m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-scheduler-kubernetes-prod            1/1     Running   2 (10m ago)   10m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    storage-provisioner                       1/1     Running   2 (10m ago)   121m    192.168.49.2   kubernetes-prod       <none>           <none>
+SUCCESS: kubernetes-prod-m04 upgraded to v1.37.4
+
+===== FINAL CLUSTER STATE =====
+NAME                  STATUS   ROLES           AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                              CONTAINER-RUNTIME
+kubernetes-prod       Ready    control-plane   121m   v1.37.4   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+kubernetes-prod-m02   Ready    worker          121m   v1.37.4   192.168.49.3   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+kubernetes-prod-m03   Ready    worker          120m   v1.37.4   192.168.49.4   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+kubernetes-prod-m04   Ready    worker          120m   v1.37.4   192.168.49.5   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+NAMESPACE      NAME                                      READY   STATUS    RESTARTS      AGE     IP             NODE                  NOMINATED NODE   READINESS GATES
+default        nginx-747d4c55d8-64hr9                    1/1     Running   0             39s     10.244.2.4     kubernetes-prod-m03   <none>           <none>
+default        nginx-747d4c55d8-s4kfs                    1/1     Running   0             91s     10.244.1.7     kubernetes-prod-m02   <none>           <none>
+default        nginx-747d4c55d8-zpm8f                    1/1     Running   0             7m13s   10.244.0.3     kubernetes-prod       <none>           <none>
+kube-flannel   kube-flannel-ds-6ndnx                     1/1     Running   0             121m    192.168.49.2   kubernetes-prod       <none>           <none>
+kube-flannel   kube-flannel-ds-8ktcw                     1/1     Running   0             121m    192.168.49.3   kubernetes-prod-m02   <none>           <none>
+kube-flannel   kube-flannel-ds-dnmjg                     1/1     Running   0             120m    192.168.49.5   kubernetes-prod-m04   <none>           <none>
+kube-flannel   kube-flannel-ds-sc7q9                     1/1     Running   0             120m    192.168.49.4   kubernetes-prod-m03   <none>           <none>
+kube-system    coredns-559f6c778d-mppvv                  1/1     Running   0             90s     10.244.1.8     kubernetes-prod-m02   <none>           <none>
+kube-system    etcd-kubernetes-prod                      1/1     Running   2 (10m ago)   10m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-apiserver-kubernetes-prod            1/1     Running   2 (10m ago)   10m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-controller-manager-kubernetes-prod   1/1     Running   2 (10m ago)   10m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-proxy-4hh24                          1/1     Running   0             40m     192.168.49.5   kubernetes-prod-m04   <none>           <none>
+kube-system    kube-proxy-9w6rk                          1/1     Running   0             40m     192.168.49.4   kubernetes-prod-m03   <none>           <none>
+kube-system    kube-proxy-tfxh6                          1/1     Running   0             40m     192.168.49.3   kubernetes-prod-m02   <none>           <none>
+kube-system    kube-proxy-tz8mq                          1/1     Running   0             40m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-scheduler-kubernetes-prod            1/1     Running   2 (10m ago)   10m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    storage-provisioner                       1/1     Running   2 (10m ago)   121m    192.168.49.2   kubernetes-prod       <none>           <none>
+kubernetes-prod: v1.37.4 / Ready
+kubernetes-prod-m02: v1.37.4 / Ready
+kubernetes-prod-m03: v1.37.4 / Ready
+kubernetes-prod-m04: v1.37.4 / Ready
+
+======================================================
+ALL WORKERS SUCCESSFULLY UPGRADED TO v1.37.4
+======================================================
+===== INITIAL CLUSTER STATE =====
+NAME                  STATUS   ROLES           AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                              CONTAINER-RUNTIME
+kubernetes-prod       Ready    control-plane   126m   v1.37.4   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+kubernetes-prod-m02   Ready    worker          126m   v1.37.4   192.168.49.3   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+kubernetes-prod-m03   Ready    worker          126m   v1.37.4   192.168.49.4   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+kubernetes-prod-m04   Ready    worker          125m   v1.37.4   192.168.49.5   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+
+======================================================
+STARTING UPGRADE: kubernetes-prod-m03
+======================================================
+kubernetes-prod-m03 already upgraded to v1.37.4. Skipping.
+
+======================================================
+STARTING UPGRADE: kubernetes-prod-m04
+======================================================
+kubernetes-prod-m04 already upgraded to v1.37.4. Skipping.
+
+===== FINAL CLUSTER STATE =====
+NAME                  STATUS   ROLES           AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                              CONTAINER-RUNTIME
+kubernetes-prod       Ready    control-plane   126m   v1.37.4   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+kubernetes-prod-m02   Ready    worker          126m   v1.37.4   192.168.49.3   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+kubernetes-prod-m03   Ready    worker          126m   v1.37.4   192.168.49.4   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+kubernetes-prod-m04   Ready    worker          125m   v1.37.4   192.168.49.5   <none>        Debian GNU/Linux 12 (bookworm)   6.18.33.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+NAMESPACE      NAME                                      READY   STATUS    RESTARTS      AGE     IP             NODE                  NOMINATED NODE   READINESS GATES
+default        nginx-747d4c55d8-64hr9                    1/1     Running   0             5m46s   10.244.2.4     kubernetes-prod-m03   <none>           <none>
+default        nginx-747d4c55d8-s4kfs                    1/1     Running   0             6m38s   10.244.1.7     kubernetes-prod-m02   <none>           <none>
+default        nginx-747d4c55d8-zpm8f                    1/1     Running   0             12m     10.244.0.3     kubernetes-prod       <none>           <none>
+kube-flannel   kube-flannel-ds-6ndnx                     1/1     Running   0             126m    192.168.49.2   kubernetes-prod       <none>           <none>
+kube-flannel   kube-flannel-ds-8ktcw                     1/1     Running   0             126m    192.168.49.3   kubernetes-prod-m02   <none>           <none>
+kube-flannel   kube-flannel-ds-dnmjg                     1/1     Running   0             125m    192.168.49.5   kubernetes-prod-m04   <none>           <none>
+kube-flannel   kube-flannel-ds-sc7q9                     1/1     Running   0             126m    192.168.49.4   kubernetes-prod-m03   <none>           <none>
+kube-system    coredns-559f6c778d-mppvv                  1/1     Running   0             6m37s   10.244.1.8     kubernetes-prod-m02   <none>           <none>
+kube-system    etcd-kubernetes-prod                      1/1     Running   2 (15m ago)   15m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-apiserver-kubernetes-prod            1/1     Running   2 (15m ago)   15m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-controller-manager-kubernetes-prod   1/1     Running   2 (15m ago)   15m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-proxy-4hh24                          1/1     Running   0             45m     192.168.49.5   kubernetes-prod-m04   <none>           <none>
+kube-system    kube-proxy-9w6rk                          1/1     Running   0             45m     192.168.49.4   kubernetes-prod-m03   <none>           <none>
+kube-system    kube-proxy-tfxh6                          1/1     Running   0             45m     192.168.49.3   kubernetes-prod-m02   <none>           <none>
+kube-system    kube-proxy-tz8mq                          1/1     Running   0             45m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    kube-scheduler-kubernetes-prod            1/1     Running   2 (15m ago)   15m     192.168.49.2   kubernetes-prod       <none>           <none>
+kube-system    storage-provisioner                       1/1     Running   2 (15m ago)   126m    192.168.49.2   kubernetes-prod       <none>           <none>
+kubernetes-prod: v1.37.4 / Ready
+kubernetes-prod-m02: v1.37.4 / Ready
+kubernetes-prod-m03: v1.37.4 / Ready
+kubernetes-prod-m04: v1.37.4 / Ready
+
+======================================================
+ALL WORKERS SUCCESSFULLY UPGRADED TO v1.37.4
+======================================================

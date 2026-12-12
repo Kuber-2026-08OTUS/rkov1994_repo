@@ -1,0 +1,7 @@
+NAMESPACE     NAME                      READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                    SELECTOR
+default       deployment.apps/nginx     3/3     3            3           55m   nginx        nginx:1.27                                app=nginx
+kube-system   deployment.apps/coredns   1/1     1            1           58m   coredns      registry.k8s.io/coredns/coredns:v1.14.2   k8s-app=kube-dns
+
+NAMESPACE      NAME                             DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR            AGE   CONTAINERS     IMAGES                               SELECTOR
+kube-flannel   daemonset.apps/kube-flannel-ds   4         4         4       4            4           <none>                   58m   kube-flannel   ghcr.io/flannel-io/flannel:v0.28.9   app=flannel
+kube-system    daemonset.apps/kube-proxy        4         4         4       4            4           kubernetes.io/os=linux   58m   kube-proxy     registry.k8s.io/kube-proxy:v1.36.8   k8s-app=kube-proxy

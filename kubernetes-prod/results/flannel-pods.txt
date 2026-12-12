@@ -1,0 +1,5 @@
+NAME                    READY   STATUS    RESTARTS   AGE    IP             NODE                  NOMINATED NODE   READINESS GATES
+kube-flannel-ds-6ndnx   1/1     Running   0          139m   192.168.49.2   kubernetes-prod       <none>           <none>
+kube-flannel-ds-8ktcw   1/1     Running   0          139m   192.168.49.3   kubernetes-prod-m02   <none>           <none>
+kube-flannel-ds-dnmjg   1/1     Running   0          138m   192.168.49.5   kubernetes-prod-m04   <none>           <none>
+kube-flannel-ds-sc7q9   1/1     Running   0          139m   192.168.49.4   kubernetes-prod-m03   <none>           <none>

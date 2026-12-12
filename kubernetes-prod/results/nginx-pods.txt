@@ -1,0 +1,4 @@
+NAME                     READY   STATUS    RESTARTS   AGE   IP           NODE                  NOMINATED NODE   READINESS GATES
+nginx-747d4c55d8-64hr9   1/1     Running   0          19m   10.244.2.4   kubernetes-prod-m03   <none>           <none>
+nginx-747d4c55d8-s4kfs   1/1     Running   0          19m   10.244.1.7   kubernetes-prod-m02   <none>           <none>
+nginx-747d4c55d8-zpm8f   1/1     Running   0          25m   10.244.0.3   kubernetes-prod       <none>           <none>

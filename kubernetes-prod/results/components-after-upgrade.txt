@@ -1,0 +1,28 @@
+
+========== kubernetes-prod ==========
+v1.37.4
+Kubernetes v1.37.4
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+active
+
+========== kubernetes-prod-m02 ==========
+v1.37.4
+Kubernetes v1.37.4
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+active
+
+========== kubernetes-prod-m03 ==========
+v1.37.4
+Kubernetes v1.37.4
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+active
+
+========== kubernetes-prod-m04 ==========
+v1.37.4
+Kubernetes v1.37.4
+Client Version: v1.37.4
+Kustomize Version: v5.8.1
+active
