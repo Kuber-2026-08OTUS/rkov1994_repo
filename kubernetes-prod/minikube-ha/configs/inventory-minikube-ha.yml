@@ -1,0 +1,25 @@
+
+all:
+  children:
+    control_plane:
+      hosts:
+        kubernetes-ha:
+          ansible_host: 192.168.49.2
+          kubernetes_role: control-plane
+          configured_cpus: 2
+          configured_memory_mb: 8192
+
+        kubernetes-ha-m02:
+          ansible_host: 192.168.49.3
+          kubernetes_role: control-plane
+          configured_cpus: 2
+          configured_memory_mb: 8192
+
+        kubernetes-ha-m03:
+          ansible_host: 192.168.49.4
+          kubernetes_role: control-plane
+          configured_cpus: 2
+          configured_memory_mb: 8192
+
+    workers:
+      hosts: {}
